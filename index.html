@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Year 8 Chemistry: Comprehensive Unit Test</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --background-color: #ecf0f1;
+            --text-color: #333;
+            --success-color: #27ae60;
+            --danger-color: #e74c3c;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2rem;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        #timer-display {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: none;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s ease;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+        }
+
+        .btn-large {
+            display: block;
+            width: 100%;
+            text-align: center;
+            font-size: 1.3rem;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        /* Question Styles */
+        .question-block {
+            background: var(--card-bg);
+            margin-bottom: 25px;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .options-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background-color: #fafafa;
+        }
+
+        .option-label:hover {
+            border-color: var(--secondary-color);
+            background-color: #f0f8ff;
+        }
+
+        .option-label input[type="radio"] {
+            margin-right: 15px;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        /* Selected State */
+        .option-label.selected {
+            border-color: var(--secondary-color);
+            background-color: #ebf5fb;
+        }
+
+        /* Results Styles */
+        .result-correct {
+            background-color: #d4edda !important;
+            border-color: var(--success-color) !important;
+            color: #155724;
+        }
+
+        .result-incorrect {
+            background-color: #f8d7da !important;
+            border-color: var(--danger-color) !important;
+            color: #721c24;
+        }
+
+        .correct-answer-text {
+            color: var(--success-color);
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+
+        #report-summary {
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 20px auto;
+            border: 5px solid var(--secondary-color);
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            padding: 15px;
+            border-radius: 8px;
+            background: #f8f9fa;
+            width: 30%;
+            border: 1px solid #ddd;
+        }
+
+        .stat-box h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .stat-box p {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .color-green { color: var(--success-color); }
+        .color-red { color: var(--danger-color); }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .stat-box {
+                width: auto;
+            }
+            header h1 {
+                font-size: 1.8rem;
+            }
+            #timer-display {
+                position: static;
+                display: inline-block;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Chemistry Unit Test</h1>
+        <p>Matter and Interactions | Year 8</p>
+        <div id="timer-display">60:00</div>
+    </header>
+
+    <div id="intro-section" class="card">
+        <h2>Instructions</h2>
+        <p>This test consists of <strong>50 multiple-choice questions</strong> covering the entire syllabus comprehensively: Phase Changes, Mixtures, Atomic Structure, Electron Configurations, Isotopes, Noble Gases, Diffusion, Formula Writing, and Balancing Equations.</p>
+        <ul>
+            <li>You have <strong>60 minutes</strong> to complete the test.</li>
+            <li>Select the best answer for each question.</li>
+            <li>You cannot change your answers after submitting.</li>
+            <li>A detailed report will be generated upon submission.</li>
+        </ul>
+        <button class="btn btn-large" onclick="startTest()">Start Test</button>
+    </div>
+
+    <div id="quiz-section" style="display: none;">
+        <div id="questions-container"></div>
+        <button class="btn btn-large" onclick="submitTest()">Submit Test</button>
+    </div>
+
+    <div id="results-section" style="display: none;">
+        <div class="card" id="report-summary">
+            <h2>Test Results</h2>
+            <div class="score-circle" id="score-percentage">0%</div>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <h3>Total Questions</h3>
+                    <p>50</p>
+                </div>
+                <div class="stat-box">
+                    <h3>Correct <span class="color-green">✓</span></h3>
+                    <p id="score-correct" class="color-green">0</p>
+                </div>
+                <div class="stat-box">
+                    <h3>Incorrect <span class="color-red">✗</span></h3>
+                    <p id="score-wrong" class="color-red">0</p>
+                </div>
+            </div>
+            <button class="btn" style="margin-top: 30px;" onclick="restartTest()">Restart Test</button>
+        </div>
+        
+        <h2>Detailed Review</h2>
+        <div id="detailed-report"></div>
+        <button class="btn btn-large" onclick="window.scrollTo(0,0)">Back to Top</button>
+    </div>
+</div>
+
+<script>
+    const questionsData = [
+        // Phase Changes & Matter (1-6)
+        {
+            q: "A block of solid dry ice (carbon dioxide) is left on a table. After an hour, it has completely disappeared without leaving any liquid behind. What phase change occurred?",
+            options: ["Evaporation", "Sublimation", "Melting", "Condensation"],
+            answer: 1
+        },
+        {
+            q: "How does evaporation differ conceptually from boiling?",
+            options: [
+                "Evaporation only happens at the exact boiling point.",
+                "Evaporation requires bubbles to form.",
+                "Evaporation happens at any temperature below the boiling point, but only at the surface.",
+                "Evaporation requires atmospheric pressure to be completely overcome."
+            ],
+            answer: 2
+        },
+        {
+            q: "When looking at a cooling curve, why does the temperature stay constant (flat line) while a liquid is actively freezing into a solid?",
+            options: [
+                "The substance is gaining heat from the room.",
+                "Energy is being released as new bonds form between the particles.",
+                "The particles have completely stopped moving.",
+                "The thermometer cannot measure solid temperatures."
+            ],
+            answer: 1
+        },
+        {
+            q: "Which state of matter is characterised by particles that vibrate about fixed points and maintain a definite shape?",
+            options: ["Solid", "Liquid", "Gas", "Plasma"],
+            answer: 0
+        },
+        {
+            q: "Which state of matter consists of an ionized gas made up of ions and free electrons?",
+            options: ["Solid", "Aqueous solution", "Gas", "Plasma"],
+            answer: 3
+        },
+        {
+            q: "According to particle theory, what happens to the particles in a solid when it is heated?",
+            options: [
+                "They shrink in size.",
+                "Their vibrations get larger and they take in heat energy.",
+                "They instantly break all bonds and form a gas.",
+                "They lose kinetic energy."
+            ],
+            answer: 1
+        },
+        
+        // Mixtures, Solutions, Solvents (7-12)
+        {
+            q: "A student makes a saline solution by mixing table salt into water. In this scenario, what is the water?",
+            options: ["The solute", "The solvent", "The suspension", "The filtrate"],
+            answer: 1
+        },
+        {
+            q: "If a solution contains a very large amount of dissolved solute relative to the maximum amount that could possibly dissolve, it is considered:",
+            options: ["Dilute", "Insoluble", "Concentrated", "Sparingly soluble"],
+            answer: 2
+        },
+        {
+            q: "According to solubility tables, calcium carbonate (chalk) only allows 0.0013g to dissolve in 100g of water. How is chalk classified?",
+            options: ["Highly soluble", "A pure solvent", "Sparingly soluble or insoluble", "A concentrated solution"],
+            answer: 2
+        },
+        {
+            q: "When a solid completely dissolves in a liquid, why can't you see the solid particles anymore?",
+            options: [
+                "The solid particles are destroyed.",
+                "The separate particles are too small to be seen and mix into the liquid.",
+                "The solid turns into a completely different chemical element.",
+                "The solid floats to the surface and evaporates."
+            ],
+            answer: 1
+        },
+        {
+            q: "What defines an 'insoluble' substance?",
+            options: [
+                "A substance that dissolves easily in any solvent.",
+                "A substance that evaporates when mixed with water.",
+                "A substance where very little or none of it dissolves in a solvent.",
+                "A substance that only dissolves at high temperatures."
+            ],
+            answer: 2
+        },
+        {
+            q: "In a solution, the substance that is being dissolved (like sugar) is known as the:",
+            options: ["Solvent", "Solute", "Filtrate", "Residue"],
+            answer: 1
+        },
+
+        // Separation & Purity (13-18)
+        {
+            q: "Which laboratory method is most appropriate for separating an insoluble solid, like sand, from a liquid?",
+            options: ["Filtration", "Crystallisation", "Fractional distillation", "Chromatography"],
+            answer: 0
+        },
+        {
+            q: "In a filtration setup, the liquid that passes successfully through the filter paper into the flask is called the:",
+            options: ["Residue", "Filtrate", "Solute", "Suspension"],
+            answer: 1
+        },
+        {
+            q: "When attempting to obtain solid copper(II) sulfate crystals from a solution, why is the solution gently heated first?",
+            options: [
+                "To melt the copper(II) sulfate.",
+                "To evaporate some water and create a concentrated, saturated solution.",
+                "To make the salt permanently insoluble.",
+                "To separate the protons from the neutrons."
+            ],
+            answer: 1
+        },
+        {
+            q: "A factory tests a batch of medication. The substance melts over a range of 132°C to 137°C instead of sharply at exactly 138°C. What does this indicate?",
+            options: ["The substance is 100% pure.", "The substance contains impurities.", "The substance is a noble gas.", "The substance is sublimating."],
+            answer: 1
+        },
+        {
+            q: "How does the presence of an impurity typically affect the boiling point of a liquid?",
+            options: [
+                "It raises the boiling point and boils over a range of temperatures.",
+                "It lowers the boiling point significantly.",
+                "It keeps the boiling point sharp but delays boiling.",
+                "It has no effect on the boiling point."
+            ],
+            answer: 0
+        },
+        {
+            q: "To a scientist, '100% Pure Orange Juice' is not actually pure. Why?",
+            options: [
+                "Because it contains artificial colors.",
+                "Because a pure substance in science must contain only one element or compound.",
+                "Because it comes from nature.",
+                "Because it has a sharp melting point."
+            ],
+            answer: 1
+        },
+
+        // Physical and Chemical Changes (19-24)
+        {
+            q: "Which of the following observations provides the best evidence that a chemical reaction has taken place rather than a physical change?",
+            options: [
+                "A solid dissolves to form a clear liquid.",
+                "A liquid boils and turns into a gas.",
+                "Energy is given out as a bright glow and a new substance forms.",
+                "A colored powder is physically mixed with a white powder."
+            ],
+            answer: 2
+        },
+        {
+            q: "Which of the following describes a physical change rather than a chemical reaction?",
+            options: [
+                "Magnesium ribbon burning with a bright white flame.",
+                "Iron reacting with oxygen to form rust.",
+                "Adding water to anhydrous copper(II) sulfate to turn it blue again.",
+                "Hydrogen and oxygen reacting to release energy."
+            ],
+            answer: 2
+        },
+        {
+            q: "When a chemical reaction requires an input of energy to start (such as heat from a Bunsen burner), this initial energy is known as:",
+            options: ["Kinetic energy", "Exothermic energy", "Activation energy", "Sublimation energy"],
+            answer: 2
+        },
+        {
+            q: "If a chemical reaction gives out heat to the surroundings (like a glowing piece of burning magnesium), it is classified as:",
+            options: ["Endothermic", "Exothermic", "Reversible", "Physical"],
+            answer: 1
+        },
+        {
+            q: "A reaction that takes heat in from its surroundings, causing the temperature to drop, is called:",
+            options: ["Endothermic", "Exothermic", "Combustion", "Oxidation"],
+            answer: 0
+        },
+        {
+            q: "The dehydration of hydrated cobalt(II) chloride requires constant heating to remove the water (turning it from pink to blue). This process is:",
+            options: ["Endothermic", "Exothermic", "A permanent chemical change", "Sublimation"],
+            answer: 0
+        },
+
+        // Atomic Structure (25-30)
+        {
+            q: "The heavy nucleus at the center of an atom contains which two subatomic particles?",
+            options: ["Protons and Electrons", "Neutrons and Electrons", "Protons and Neutrons", "Ions and Electrons"],
+            answer: 2
+        },
+        {
+            q: "Where exactly is the proton located within an atom?",
+            options: ["Inside the nucleus", "Outside the nucleus in shells", "Floating freely in space", "Between the electron shells"],
+            answer: 0
+        },
+        {
+            q: "What specifically determines the identity of an element (e.g., what makes a carbon atom different from an oxygen atom)?",
+            options: ["The number of neutrons", "The number of protons (atomic number)", "The total mass of the atom", "The number of electron shells"],
+            answer: 1
+        },
+        {
+            q: "An atom is electrically neutral (it has no overall charge). Why is this?",
+            options: [
+                "It has the same number of protons and neutrons.",
+                "It has the same number of positive protons and negative electrons.",
+                "Neutrons cancel out the charge of the protons.",
+                "All subatomic particles have no electrical charge."
+            ],
+            answer: 1
+        },
+        {
+            q: "What is the approximate relative mass of an electron compared to a proton?",
+            options: ["1 unit", "10 units", "Almost nothing (approx. 1/1840)", "It has the same mass as a neutron"],
+            answer: 2
+        },
+        {
+            q: "The nucleon number (or mass number) of an atom represents:",
+            options: [
+                "The total number of protons only.",
+                "The total number of electrons and protons.",
+                "The total number of protons and neutrons.",
+                "The number of electron shells."
+            ],
+            answer: 2
+        },
+
+        // Electron Configurations & Periodic Table (31-38)
+        {
+            q: "What is the electrical charge of a single proton?",
+            options: ["1+", "1-", "0", "2+"],
+            answer: 0
+        },
+        {
+            q: "The first electron shell (closest to the nucleus) can hold a maximum of:",
+            options: ["8 electrons", "18 electrons", "2 electrons", "4 electrons"],
+            answer: 2
+        },
+        {
+            q: "How many electrons can the second electron shell hold?",
+            options: ["2", "18", "8", "10"],
+            answer: 2
+        },
+        {
+            q: "What does the group number of an element in the periodic table (Groups 1-7) tell you?",
+            options: [
+                "The number of electron shells it has.",
+                "The total number of electrons.",
+                "The number of valence (outer-shell) electrons.",
+                "The number of neutrons in the nucleus."
+            ],
+            answer: 2
+        },
+        {
+            q: "An element's period number (the row it is in) corresponds directly to:",
+            options: [
+                "Its group number.",
+                "The number of electron shells it has.",
+                "The number of valence electrons.",
+                "The number of neutrons."
+            ],
+            answer: 1
+        },
+        {
+            q: "An element has 13 electrons. What is its correct electron configuration?",
+            options: ["2, 8, 3", "2, 3, 8", "8, 5", "2, 11"],
+            answer: 0
+        },
+        {
+            q: "An element has the electron configuration 2, 8, 1. What element is this?",
+            options: ["Neon (atomic number 10)", "Magnesium (atomic number 12)", "Sodium (atomic number 11)", "Potassium (atomic number 19)"],
+            answer: 2
+        },
+        {
+            q: "Oxygen has an atomic number of 8 (configuration 2, 6). Which group is Oxygen in?",
+            options: ["Group 2", "Group 4", "Group 6", "Group 8"],
+            answer: 2
+        },
+
+        // Isotopes (39-42)
+        {
+            q: "Carbon-12 and Carbon-14 are isotopes. This means they have the same number of protons, but a different number of:",
+            options: ["Electrons", "Ions", "Neutrons", "Nuclei"],
+            answer: 2
+        },
+        {
+            q: "Why do isotopes of the same element react in exactly the same way chemically?",
+            options: [
+                "Because they have the exact same mass.",
+                "Because they have the exact same number of electrons in their outer shell.",
+                "Because they are all radioactive.",
+                "Because they have a full outer shell."
+            ],
+            answer: 1
+        },
+        {
+            q: "Some isotopes have an unstable nucleus that breaks down naturally over time, giving out radiation and energy. These are called:",
+            options: ["Compounds", "Monatomic elements", "Radioisotopes", "Inert gases"],
+            answer: 2
+        },
+        {
+            q: "Carbon-14 has 6 protons. How many neutrons does it have? (Hint: Nucleon number is 14)",
+            options: ["6", "8", "14", "20"],
+            answer: 1
+        },
+
+        // Noble Gases (43-45)
+        {
+            q: "The elements in Group 0 (or Group 8), such as Neon and Argon, are completely unreactive. Why?",
+            options: [
+                "They are metals that do not react with air.",
+                "Their outermost electron shells are completely full and stable.",
+                "They have no electrons.",
+                "They have equal numbers of protons and neutrons."
+            ],
+            answer: 1
+        },
+        {
+            q: "Which noble gas is used to fill balloons and airships because it is much lighter than air and will not catch fire?",
+            options: ["Neon", "Argon", "Helium", "Krypton"],
+            answer: 2
+        },
+        {
+            q: "Which noble gas is used inside light bulbs to provide an inert atmosphere so the hot tungsten filament doesn't burn away?",
+            options: ["Helium", "Argon", "Radon", "Xenon"],
+            answer: 1
+        },
+
+        // Diffusion (46-48)
+        {
+            q: "The smell of cooking travels from the kitchen to the living room. This process, where particles mix and spread through random collisions, is called:",
+            options: ["Sublimation", "Evaporation", "Diffusion", "Crystallisation"],
+            answer: 2
+        },
+        {
+            q: "In a glass tube experiment, ammonia gas (relative mass 17) and hydrogen chloride gas (relative mass 36.5) diffuse towards each other. Why does the white cloud form closer to the hydrogen chloride side?",
+            options: [
+                "Ammonia is a heavier molecule, so it moves slower.",
+                "Ammonia has a lower relative molecular mass, so it diffuses faster.",
+                "Hydrogen chloride requires an activation energy.",
+                "The gases condense into liquids immediately."
+            ],
+            answer: 1
+        },
+        {
+            q: "Why does diffusion happen much faster in gases than in liquids?",
+            options: [
+                "Gas particles are heavier.",
+                "Gas particles are closer together.",
+                "Gas particles move much faster and have more space to bounce further away.",
+                "Liquid particles do not move at all."
+            ],
+            answer: 2
+        },
+
+        // Formulae & Balancing (49-50)
+        {
+            q: "What is the correct chemical formula for Magnesium oxide?",
+            options: ["Mg2O", "MgO2", "MgO", "Mg2O3"],
+            answer: 2
+        },
+        {
+            q: "What coefficient is required in front of the O2 to properly balance the following equation? 1 CH4 + ? O2 &rarr; 1 CO2 + 2 H2O",
+            options: ["1", "2", "3", "4"],
+            answer: 1
+        }
+    ];
+
+    let timerInterval;
+    let timeRemaining = 2400; // 40 minutes in seconds
+    let userAnswers = new Array(questionsData.length).fill(null);
+    let submitted = false;
+
+    function formatTime(seconds) {
+        const m = Math.floor(seconds / 60);
+        const s = seconds % 60;
+        return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function startTimer() {
+        const display = document.getElementById('timer-display');
+        display.style.display = 'block';
+        
+        timerInterval = setInterval(() => {
+            timeRemaining--;
+            display.textContent = formatTime(timeRemaining);
+            
+            if (timeRemaining <= 300) {
+                display.style.color = '#ff6b6b';
+            }
+            
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                if(!submitted) submitTest();
+            }
+        }, 1000);
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        container.innerHTML = '';
+
+        questionsData.forEach((qObj, qIndex) => {
+            const block = document.createElement('div');
+            block.className = 'question-block';
+            block.id = `qblock-${qIndex}`;
+
+            const qText = document.createElement('div');
+            qText.className = 'question-text';
+            qText.innerHTML = `${qIndex + 1}. ${qObj.q}`;
+            block.appendChild(qText);
+
+            const optionsWrapper = document.createElement('div');
+            optionsWrapper.className = 'options-wrapper';
+
+            qObj.options.forEach((optText, optIndex) => {
+                const label = document.createElement('label');
+                label.className = 'option-label';
+                label.id = `label-${qIndex}-${optIndex}`;
+
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `question-${qIndex}`;
+                radio.value = optIndex;
+                
+                radio.addEventListener('change', (e) => {
+                    if (submitted) {
+                        e.preventDefault();
+                        return;
+                    }
+                    userAnswers[qIndex] = parseInt(e.target.value);
+                    
+                    const allLabels = block.querySelectorAll('.option-label');
+                    allLabels.forEach(l => l.classList.remove('selected'));
+                    
+                    label.classList.add('selected');
+                });
+
+                label.appendChild(radio);
+                const spanText = document.createElement('span');
+                spanText.innerHTML = optText;
+                label.appendChild(spanText);
+                optionsWrapper.appendChild(label);
+            });
+
+            block.appendChild(optionsWrapper);
+            
+            const feedback = document.createElement('div');
+            feedback.className = 'correct-answer-text';
+            feedback.id = `feedback-${qIndex}`;
+            feedback.style.display = 'none';
+            block.appendChild(feedback);
+
+            container.appendChild(block);
+        });
+    }
+
+    function startTest() {
+        document.getElementById('intro-section').style.display = 'none';
+        document.getElementById('quiz-section').style.display = 'block';
+        renderQuestions();
+        startTimer();
+    }
+
+    function submitTest() {
+        if (timeRemaining > 0 && !confirm("Are you sure you want to submit your test? You cannot change your answers.")) {
+            return;
+        }
+
+        submitted = true;
+        clearInterval(timerInterval);
+        document.getElementById('timer-display').style.display = 'none';
+
+        let score = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+
+        questionsData.forEach((qObj, qIndex) => {
+            const userAnswer = userAnswers[qIndex];
+            const isCorrect = userAnswer === qObj.answer;
+
+            const radios = document.getElementsByName(`question-${qIndex}`);
+            radios.forEach(r => r.disabled = true);
+
+            const block = document.getElementById(`qblock-${qIndex}`);
+            const feedback = document.getElementById(`feedback-${qIndex}`);
+
+            if (userAnswer === null) {
+                wrongCount++;
+                block.style.borderLeftColor = "var(--danger-color)";
+                feedback.innerHTML = `You did not answer. Correct answer: ${qObj.options[qObj.answer]}`;
+                feedback.style.color = "var(--danger-color)";
+                feedback.style.display = "block";
+            } else if (isCorrect) {
+                correctCount++;
+                score++;
+                document.getElementById(`label-${qIndex}-${userAnswer}`).classList.add('result-correct');
+                block.style.borderLeftColor = "var(--success-color)";
+            } else {
+                wrongCount++;
+                document.getElementById(`label-${qIndex}-${userAnswer}`).classList.add('result-incorrect');
+                document.getElementById(`label-${qIndex}-${qObj.answer}`).classList.add('result-correct');
+                block.style.borderLeftColor = "var(--danger-color)";
+                feedback.innerHTML = `Correct answer: ${qObj.options[qObj.answer]}`;
+                feedback.style.display = "block";
+            }
+        });
+
+        const percentage = Math.round((score / questionsData.length) * 100);
+        document.getElementById('score-percentage').textContent = `${percentage}%`;
+        document.getElementById('score-correct').textContent = correctCount;
+        document.getElementById('score-wrong').textContent = wrongCount;
+
+        const quizContainer = document.getElementById('questions-container');
+        document.getElementById('detailed-report').innerHTML = '';
+        document.getElementById('detailed-report').appendChild(quizContainer);
+
+        document.getElementById('quiz-section').style.display = 'none';
+        document.getElementById('results-section').style.display = 'block';
+        window.scrollTo(0, 0);
+    }
+
+    function restartTest() {
+        if(!confirm("Are you sure you want to restart? All progress will be lost.")) return;
+        
+        submitted = false;
+        userAnswers = new Array(questionsData.length).fill(null);
+        timeRemaining = 3600;
+        
+        document.getElementById('results-section').style.display = 'none';
+        document.getElementById('intro-section').style.display = 'block';
+        document.getElementById('timer-display').style.color = 'white';
+        
+        const detailedReport = document.getElementById('detailed-report');
+        if(detailedReport.firstChild) {
+            document.getElementById('quiz-section').insertBefore(detailedReport.firstChild, document.getElementById('quiz-section').firstChild);
+        }
+    }
+</script>
+
+</body>
+</html>
